@@ -26,8 +26,10 @@ public class ConsortiaSharingInstanceEventListener {
   @KafkaListener(
     id = CONSORTIUM_INSTANCE_SHARING_COMPLETE_LISTENER_ID,
     topicPattern = "#{folioKafkaProperties.listener['consortium-instance-sharing-complete'].topicPattern}",
+    groupId = "#{folioKafkaProperties.listener['consortium-instance-sharing-complete'].groupId}",
     concurrency = "#{folioKafkaProperties.listener['consortium-instance-sharing-complete'].concurrency}",
-    containerFactory = "kafkaListenerContainerFactory")
+    containerFactory = "kafkaListenerContainerFactory",
+    filter = "tenantAwareMessageFilter")
   public void handleConsortiumInstanceSharingCompleting(String data, MessageHeaders messageHeaders) {
     String centralTenantId = eventListenerHelper.getCentralTenantByIdByHeader(messageHeaders);
     if (StringUtils.isNotBlank(centralTenantId)) {

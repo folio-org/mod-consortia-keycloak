@@ -3,6 +3,7 @@ server:
 spring:
   application:
     name: mod-consortia-keycloak
+    version: ${MODULE_VERSION:1.0.0}
   datasource:
     url: ${DB_URL}
     username: ${DB_USERNAME}
@@ -28,11 +29,11 @@ folio:
       user-created:
         concurrency: ${KAFKA_EVENTS_CONCURRENCY:1}
         topic-pattern: ${KAFKA_EVENTS_CONSUMER_PATTERN:(${folio.environment}\.)[a-zA-z0-9-]+\.\w+\.USER_CREATED}
-        group-id: ${folio.environment}-mod-consortia-keycloak-group
+        group-id: ${folio.environment}-${spring.application.name}-${spring.application.version}-group
       user-deleted:
         concurrency: ${KAFKA_EVENTS_CONCURRENCY:1}
         topic-pattern: ${KAFKA_EVENTS_CONSUMER_PATTERN:(${folio.environment}\.)[a-zA-z0-9-]+\.\w+\.USER_DELETED}
-        group-id: ${folio.environment}-mod-consortia-keycloak-group
+        group-id: ${folio.environment}-${spring.application.name}-${spring.application.version}-group
   tenant:
     validation:
       enabled: false
