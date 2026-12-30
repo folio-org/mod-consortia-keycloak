@@ -25,8 +25,10 @@ public class ConsortiaUserEventListener {
   @KafkaListener(
     id = USER_CREATED_LISTENER_ID,
     topicPattern = "#{folioKafkaProperties.listener['user-created'].topicPattern}",
+    groupId = "#{folioKafkaProperties.listener['user-created'].groupId}",
     concurrency = "#{folioKafkaProperties.listener['user-created'].concurrency}",
-    containerFactory = "kafkaListenerContainerFactory")
+    containerFactory = "kafkaListenerContainerFactory",
+    filter = "tenantAwareMessageFilter")
   public void handleUserCreating(String data, MessageHeaders messageHeaders) {
     // to create affiliation in central tenant schema
     String centralTenantId = eventListenerHelper.getCentralTenantByIdByHeader(messageHeaders);
@@ -39,8 +41,10 @@ public class ConsortiaUserEventListener {
   @KafkaListener(
     id = USER_UPDATED_LISTENER_ID,
     topicPattern = "#{folioKafkaProperties.listener['user-updated'].topicPattern}",
+    groupId = "#{folioKafkaProperties.listener['user-updated'].groupId}",
     concurrency = "#{folioKafkaProperties.listener['user-updated'].concurrency}",
-    containerFactory = "kafkaListenerContainerFactory")
+    containerFactory = "kafkaListenerContainerFactory",
+    filter = "tenantAwareMessageFilter")
   public void handleUserUpdating(String data, MessageHeaders messageHeaders) {
     // to update affiliation in central tenant schema
     String centralTenantId = eventListenerHelper.getCentralTenantByIdByHeader(messageHeaders);
@@ -53,8 +57,10 @@ public class ConsortiaUserEventListener {
   @KafkaListener(
     id = USER_DELETED_LISTENER_ID,
     topicPattern = "#{folioKafkaProperties.listener['user-deleted'].topicPattern}",
+    groupId = "#{folioKafkaProperties.listener['user-deleted'].groupId}",
     concurrency = "#{folioKafkaProperties.listener['user-deleted'].concurrency}",
-    containerFactory = "kafkaListenerContainerFactory")
+    containerFactory = "kafkaListenerContainerFactory",
+    filter = "tenantAwareMessageFilter")
   public void handleUserDeleting(String data, MessageHeaders messageHeaders) {
     // to delete affiliation from central tenant schema
     String centralTenantId = eventListenerHelper.getCentralTenantByIdByHeader(messageHeaders);
